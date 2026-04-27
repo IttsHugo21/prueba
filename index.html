@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hugo Pérez | Pianista y Compositor</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['Cinzel', 'serif'],
+                        body: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        gold: {
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                        },
+                        dark: {
+                            900: '#0a0a0a',
+                            800: '#171717',
+                            700: '#262626',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Styles to complement Tailwind */
+        body {
+            background-color: #0a0a0a;
+            color: #f5f5f5;
+        }
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(to right, #FBBF24, #D97706);
+        }
+        .hero-overlay {
+            background: radial-gradient(circle at center, transparent 0%, #0a0a0a 100%);
+        }
+    </style>
+</head>
+<body class="font-body antialiased relative">
+
+    <!-- Primera Capa de Información: Banner de Cookies -->
+    <div id="cookie-banner" class="fixed bottom-0 left-0 right-0 bg-dark-800 border-t border-dark-700 p-6 z-50 transform transition-transform duration-500 translate-y-0 shadow-[0_-10px_40px_rgba(0,0,0,0.5)] flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="text-sm text-gray-300 md:w-2/3">
+            <h3 class="text-lg font-heading font-bold text-white mb-2">Uso de Cookies</h3>
+            <p>Utilizamos cookies propias y de terceros para analizar nuestros servicios y mostrarte publicidad relacionada con tus preferencias en base a un perfil elaborado a partir de tus hábitos de navegación. Puedes aceptar todas las cookies pulsando el botón "Aceptar todas", rechazarlas pulsando "Rechazar" o configurarlas.</p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+            <button onclick="acceptCookies()" class="bg-gold-500 hover:bg-gold-600 text-dark-900 font-semibold py-2 px-4 rounded transition-colors whitespace-nowrap">Aceptar todas</button>
+            <button onclick="rejectCookies()" class="bg-dark-700 hover:bg-dark-600 text-white font-semibold py-2 px-4 rounded transition-colors border border-dark-600 whitespace-nowrap">Rechazar</button>
+            <button onclick="openLegalView('cookies')" class="text-gold-400 hover:text-gold-500 underline text-sm whitespace-nowrap transition-colors">Configurar / Más info</button>
+        </div>
+    </div>
+
+    <!-- Navegación -->
+    <nav class="fixed w-full z-40 bg-dark-900/90 backdrop-blur-md border-b border-white/10 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="goHome()">
+                    <span class="font-heading font-bold text-2xl tracking-widest text-white">HUGO <span class="text-gold-500">PÉREZ</span></span>
+                </div>
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#inicio" onclick="goHome()" class="text-gray-300 hover:text-gold-400 transition-colors text-sm uppercase tracking-wider font-semibold">Inicio</a>
+                    <a href="#biografia" onclick="goHome()" class="text-gray-300 hover:text-gold-400 transition-colors text-sm uppercase tracking-wider font-semibold">Biografía</a>
+                    <a href="#musica" onclick="goHome()" class="text-gray-300 hover:text-gold-400 transition-colors text-sm uppercase tracking-wider font-semibold">Música</a>
+                    <a href="#conciertos" onclick="goHome()" class="text-gray-300 hover:text-gold-400 transition-colors text-sm uppercase tracking-wider font-semibold">Conciertos</a>
+                    <a href="#contacto" onclick="goHome()" class="border border-gold-500 text-gold-500 hover:bg-gold-500 hover:text-dark-900 px-5 py-2 rounded transition-all text-sm uppercase tracking-wider font-semibold">Contacto</a>
+                </div>
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-dark-800 border-b border-white/10">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#inicio" onclick="closeMobileMenu(); goHome()" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-gold-400">Inicio</a>
+                <a href="#biografia" onclick="closeMobileMenu(); goHome()" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-gold-400">Biografía</a>
+                <a href="#musica" onclick="closeMobileMenu(); goHome()" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-gold-400">Música</a>
+                <a href="#conciertos" onclick="closeMobileMenu(); goHome()" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-gold-400">Conciertos</a>
+                <a href="#contacto" onclick="closeMobileMenu(); goHome()" class="block px-3 py-2 text-base font-medium text-gold-500">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <main id="main-view">
+        <!-- Hero Section -->
+        <section id="inicio" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+            <!-- Background Image Banner -->
+            <div class="absolute inset-0 z-0">
+                <img src="Composiciones .jpg" alt="Fondo Banner Hugo Pérez" class="w-full h-full object-cover object-center" onerror="this.src='https://images.unsplash.com/photo-1552422535-c45813c61732?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80';">
+                <!-- Overlays para asegurar la legibilidad del texto -->
+                <div class="absolute inset-0 bg-dark-900/70 z-10"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/40 to-transparent z-20"></div>
+            </div>
+
+            <div class="relative z-30 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex flex-col items-center text-center">
+                
+                <!-- Text Content -->
+                <div class="w-full max-w-4xl pt-10 md:pt-0">
+                    <p class="text-gold-400 font-semibold tracking-[0.2em] uppercase mb-4 text-sm animate-fade-in-up drop-shadow-md">Compositor Contemporáneo</p>
+                    <h1 class="font-heading text-6xl md:text-8xl lg:text-9xl font-bold mb-6 text-white leading-tight drop-shadow-2xl">
+                        Hugo <span class="text-gradient">Pérez</span>
+                    </h1>
+                    <p class="text-gray-200 text-lg md:text-2xl mb-10 max-w-2xl mx-auto font-light leading-relaxed drop-shadow-lg">
+                        Explorando las profundidades de la emoción humana a través de la resonancia de las teclas. Una fusión de técnica clásica y sensibilidad moderna.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="#musica" class="bg-gold-500 hover:bg-gold-600 text-dark-900 font-semibold py-4 px-8 rounded transition-all text-center uppercase tracking-wider text-sm shadow-[0_0_20px_rgba(245,158,11,0.3)]">Escuchar Obras</a>
+                        <a href="#conciertos" class="border border-white/50 hover:border-gold-500 hover:text-gold-400 text-white font-semibold py-4 px-8 rounded transition-all text-center uppercase tracking-wider text-sm backdrop-blur-sm bg-black/20">Ver Gira</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Biografía Section -->
+        <section id="biografia" class="py-24 bg-dark-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="font-heading text-4xl md:text-5xl font-bold text-white mb-4">Biografía</h2>
+                    <div class="w-24 h-1 bg-gold-500 mx-auto"></div>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                    <div class="space-y-6 text-gray-300 leading-relaxed text-lg font-light">
+                        <p>
+                            Nacido con una afinidad innata por las melodías, <strong class="text-white font-medium">Hugo Pérez</strong> comenzó su viaje musical a una edad temprana. Su formación clásica se cimentó en los conservatorios más prestigiosos, pero su verdadera voz emergió al fusionar el rigor académico con la libertad de la composición contemporánea.
+                        </p>
+                        <p>
+                            Sus obras son un reflejo de paisajes sonoros internos: oscuros, melancólicos, pero inevitablemente atravesados por destellos de luz y esperanza. Cada pulsación en el teclado es una palabra en un diálogo íntimo con el oyente.
+                        </p>
+                        <p>
+                            Ha actuado en auditorios de toda Europa, llevando su repertorio original a audiencias que buscan una experiencia inmersiva y transformadora. Actualmente, Hugo se encuentra grabando su tercer álbum de estudio, "Sombras y Reflejos", una exploración de la dualidad del ser humano.
+                        </p>
+                    </div>
+                    <div class="relative p-8 bg-dark-900 border border-dark-700 rounded-xl">
+                        <i data-lucide="quote" class="w-16 h-16 text-gold-500/20 absolute top-4 left-4"></i>
+                        <blockquote class="relative z-10">
+                            <p class="text-2xl font-heading italic text-gray-200 mb-6 leading-normal">
+                                "La música no se trata de tocar las notas correctas, sino de encontrar el silencio que vive entre ellas y darle significado."
+                            </p>
+                            <footer class="flex items-center gap-4">
+                                <div class="w-12 h-[1px] bg-gold-500"></div>
+                                <cite class="text-gold-400 font-semibold uppercase tracking-wider text-sm not-italic">Hugo Pérez</cite>
+                            </footer>
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Música Section -->
+        <section id="musica" class="py-24 bg-dark-900 relative">
+            <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-dark-700 to-transparent"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="font-heading text-4xl md:text-5xl font-bold text-white mb-4">Composiciones</h2>
+                    <div class="w-24 h-1 bg-gold-500 mx-auto mb-6"></div>
+                    <p class="text-gray-400 max-w-2xl mx-auto">Escucha las últimas obras y álbumes publicados en las principales plataformas digitales.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Álbum 1 -->
+                    <div class="group relative bg-dark-800 rounded-xl overflow-hidden border border-white/5 hover:border-gold-500/50 transition-all duration-300">
+                        <div class="aspect-square bg-dark-700 relative">
+                            <div class="absolute inset-0 bg-gradient-to-t from-dark-900 to-transparent opacity-60 z-10"></div>
+                            <img src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=600&q=80" alt="Portada Álbum Nocturno" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 flex items-center justify-center z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-dark-900/40 backdrop-blur-sm">
+                                <button class="w-16 h-16 bg-gold-500 rounded-full flex items-center justify-center text-dark-900 hover:scale-110 transition-transform">
+                                    <i data-lucide="play" class="w-6 h-6 ml-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gold-400 text-xs font-bold tracking-widest uppercase mb-1">Álbum • 2025</p>
+                            <h3 class="text-xl font-heading font-bold text-white mb-2">Nocturno Urbano</h3>
+                            <div class="flex gap-4 mt-4">
+                                <a href="#" class="text-gray-400 hover:text-white"><i data-lucide="music" class="w-5 h-5"></i></a>
+                                <a href="#" class="text-gray-400 hover:text-white"><i data-lucide="headphones" class="w-5 h-5"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Álbum 2 -->
+                    <div class="group relative bg-dark-800 rounded-xl overflow-hidden border border-white/5 hover:border-gold-500/50 transition-all duration-300">
+                        <div class="aspect-square bg-dark-700 relative">
+                            <div class="absolute inset-0 bg-gradient-to-t from-dark-900 to-transparent opacity-60 z-10"></div>
+                            <img src="https://images.unsplash.com/photo-1507838153414-b4b713384a76?auto=format&fit=crop&w=600&q=80" alt="Portada EP Ecos" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 flex items-center justify-center z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-dark-900/40 backdrop-blur-sm">
+                                <button class="w-16 h-16 bg-gold-500 rounded-full flex items-center justify-center text-dark-900 hover:scale-110 transition-transform">
+                                    <i data-lucide="play" class="w-6 h-6 ml-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gold-400 text-xs font-bold tracking-widest uppercase mb-1">EP • 2024</p>
+                            <h3 class="text-xl font-heading font-bold text-white mb-2">Ecos del Invierno</h3>
+                            <div class="flex gap-4 mt-4">
+                                <a href="#" class="text-gray-400 hover:text-white"><i data-lucide="music" class="w-5 h-5"></i></a>
+                                <a href="#" class="text-gray-400 hover:text-white"><i data-lucide="headphones" class="w-5 h-5"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Álbum 3 -->
+                    <div class="group relative bg-dark-800 rounded-xl overflow-hidden border border-white/5 hover:border-gold-500/50 transition-all duration-300">
+                        <div class="aspect-square bg-dark-700 relative">
+                            <div class="absolute inset-0 bg-gradient-to-t from-dark-900 to-transparent opacity-60 z-10"></div>
+                            <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=600&q=80" alt="Portada Sencillo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 flex items-center justify-center z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-dark-900/40 backdrop-blur-sm">
+                                <button class="w-16 h-16 bg-gold-500 rounded-full flex items-center justify-center text-dark-900 hover:scale-110 transition-transform">
+                                    <i data-lucide="play" class="w-6 h-6 ml-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gold-400 text-xs font-bold tracking-widest uppercase mb-1">Sencillo • 2023</p>
+                            <h3 class="text-xl font-heading font-bold text-white mb-2">Lágrimas de Cristal</h3>
+                            <div class="flex gap-4 mt-4">
+                                <a href="#" class="text-gray-400 hover:text-white"><i data-lucide="music" class="w-5 h-5"></i></a>
+                                <a href="#" class="text-gray-400 hover:text-white"><i data-lucide="headphones" class="w-5 h-5"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conciertos Section -->
+        <section id="conciertos" class="py-24 bg-dark-800">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="font-heading text-4xl md:text-5xl font-bold text-white mb-4">Gira 2026</h2>
+                    <div class="w-24 h-1 bg-gold-500 mx-auto"></div>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- Event Item -->
+                    <div class="flex flex-col md:flex-row items-center justify-between p-6 bg-dark-900 border border-dark-700 rounded-lg hover:border-gold-500/50 transition-colors group">
+                        <div class="flex flex-col md:flex-row items-center gap-6 text-center md:text-left w-full md:w-auto mb-6 md:mb-0">
+                            <div class="text-center min-w-[80px]">
+                                <span class="block text-gold-400 font-bold text-2xl">15</span>
+                                <span class="block text-gray-400 uppercase text-xs tracking-widest">Mayo</span>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-white mb-1">Auditorio Nacional</h4>
+                                <p class="text-gray-400 flex items-center justify-center md:justify-start gap-2">
+                                    <i data-lucide="map-pin" class="w-4 h-4"></i> Madrid, España
+                                </p>
+                            </div>
+                        </div>
+                        <button class="w-full md:w-auto px-6 py-2 border border-white/20 text-white hover:bg-gold-500 hover:text-dark-900 hover:border-gold-500 rounded transition-all uppercase text-sm font-semibold tracking-wider">Entradas</button>
+                    </div>
+
+                    <!-- Event Item -->
+                    <div class="flex flex-col md:flex-row items-center justify-between p-6 bg-dark-900 border border-dark-700 rounded-lg hover:border-gold-500/50 transition-colors group">
+                        <div class="flex flex-col md:flex-row items-center gap-6 text-center md:text-left w-full md:w-auto mb-6 md:mb-0">
+                            <div class="text-center min-w-[80px]">
+                                <span class="block text-gold-400 font-bold text-2xl">28</span>
+                                <span class="block text-gray-400 uppercase text-xs tracking-widest">Mayo</span>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-white mb-1">Palau de la Música</h4>
+                                <p class="text-gray-400 flex items-center justify-center md:justify-start gap-2">
+                                    <i data-lucide="map-pin" class="w-4 h-4"></i> Barcelona, España
+                                </p>
+                            </div>
+                        </div>
+                        <button class="w-full md:w-auto px-6 py-2 border border-white/20 text-white hover:bg-gold-500 hover:text-dark-900 hover:border-gold-500 rounded transition-all uppercase text-sm font-semibold tracking-wider">Entradas</button>
+                    </div>
+
+                    <!-- Event Item -->
+                    <div class="flex flex-col md:flex-row items-center justify-between p-6 bg-dark-900 border border-dark-700 rounded-lg hover:border-gold-500/50 transition-colors group">
+                        <div class="flex flex-col md:flex-row items-center gap-6 text-center md:text-left w-full md:w-auto mb-6 md:mb-0">
+                            <div class="text-center min-w-[80px]">
+                                <span class="block text-gold-400 font-bold text-2xl">10</span>
+                                <span class="block text-gray-400 uppercase text-xs tracking-widest">Junio</span>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-white mb-1">Philharmonie</h4>
+                                <p class="text-gray-400 flex items-center justify-center md:justify-start gap-2">
+                                    <i data-lucide="map-pin" class="w-4 h-4"></i> Berlín, Alemania
+                                </p>
+                            </div>
+                        </div>
+                        <button class="w-full md:w-auto px-6 py-2 border border-white/20 text-white hover:bg-gold-500 hover:text-dark-900 hover:border-gold-500 rounded transition-all uppercase text-sm font-semibold tracking-wider">Entradas</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contacto Section -->
+        <section id="contacto" class="py-24 bg-dark-900 relative border-t border-white/5">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="font-heading text-4xl md:text-5xl font-bold text-white mb-4">Contacto</h2>
+                    <div class="w-24 h-1 bg-gold-500 mx-auto mb-6"></div>
+                    <p class="text-gray-400">Para consultas sobre contrataciones, prensa o colaboraciones, por favor utiliza el siguiente formulario.</p>
+                </div>
+
+                <form class="space-y-6 bg-dark-800 p-8 rounded-xl border border-dark-700" onsubmit="event.preventDefault(); alert('Mensaje enviado (simulación).');">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-400 mb-2">Nombre completo</label>
+                            <input type="text" id="name" required class="w-full bg-dark-900 border border-dark-600 rounded px-4 py-3 text-white focus:outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500 transition-colors">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-400 mb-2">Correo electrónico</label>
+                            <input type="email" id="email" required class="w-full bg-dark-900 border border-dark-600 rounded px-4 py-3 text-white focus:outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500 transition-colors">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="subject" class="block text-sm font-medium text-gray-400 mb-2">Asunto</label>
+                        <input type="text" id="subject" required class="w-full bg-dark-900 border border-dark-600 rounded px-4 py-3 text-white focus:outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500 transition-colors">
+                    </div>
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-400 mb-2">Mensaje</label>
+                        <textarea id="message" rows="5" required class="w-full bg-dark-900 border border-dark-600 rounded px-4 py-3 text-white focus:outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500 transition-colors"></textarea>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="flex items-center h-5">
+                            <input id="privacy" type="checkbox" required class="w-4 h-4 bg-dark-900 border-dark-600 rounded text-gold-500 focus:ring-gold-500">
+                        </div>
+                        <div class="ml-3 text-sm">
+                            <label for="privacy" class="text-gray-400">He leído y acepto la <button type="button" onclick="openLegalView('privacidad')" class="text-gold-400 hover:underline">Política de Privacidad</button>.</label>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full bg-gold-500 hover:bg-gold-600 text-dark-900 font-bold py-4 rounded transition-colors uppercase tracking-widest">Enviar Mensaje</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- CONTENEDOR LEGAL (Oculto por defecto) -->
+    <main id="legal-view" class="hidden pt-28 pb-24 min-h-screen bg-dark-900">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 bg-dark-800 p-8 md:p-12 rounded-xl border border-dark-700 shadow-2xl">
+            <button onclick="goHome()" class="mb-8 flex items-center text-gold-500 hover:text-gold-400 transition-colors font-semibold">
+                <i data-lucide="arrow-left" class="w-5 h-5 mr-2"></i> Volver al inicio
+            </button>
+            
+            <div id="legal-content" class="prose prose-invert prose-gold max-w-none text-gray-300">
+                <!-- El contenido se inyecta via JS -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="bg-black py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
+            <div class="font-heading font-bold text-2xl tracking-widest text-white mb-6">HUGO <span class="text-gold-500">PÉREZ</span></div>
+            
+            <div class="flex space-x-6 mb-8">
+                <a href="#" class="text-gray-400 hover:text-gold-500 transition-colors">
+                    <i data-lucide="instagram" class="w-6 h-6"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-gold-500 transition-colors">
+                    <i data-lucide="youtube" class="w-6 h-6"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-gold-500 transition-colors">
+                    <i data-lucide="twitter" class="w-6 h-6"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-gold-500 transition-colors">
+                    <i data-lucide="music-2" class="w-6 h-6"></i>
+                </a>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-4 text-sm text-gray-500 mb-6 font-medium">
+                <button onclick="openLegalView('aviso')" class="hover:text-gold-400 transition-colors">Aviso Legal</button>
+                <span class="hidden sm:inline">|</span>
+                <button onclick="openLegalView('privacidad')" class="hover:text-gold-400 transition-colors">Política de Privacidad</button>
+                <span class="hidden sm:inline">|</span>
+                <button onclick="openLegalView('cookies')" class="hover:text-gold-400 transition-colors">Política de Cookies</button>
+            </div>
+
+            <p class="text-gray-600 text-sm text-center">
+                &copy; <span id="current-year"></span> Hugo Pérez. Todos los derechos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Textos Legales (Almacenados como templates ocultos) -->
+    <template id="tpl-aviso">
+        <h1 class="text-3xl font-heading font-bold text-white mb-6">Aviso Legal</h1>
+        <h2 class="text-xl font-bold text-white mt-8 mb-4">1. Datos Identificativos</h2>
+        <p>En cumplimiento con el deber de información recogido en el artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico (LSSI-CE), se reflejan a continuación los siguientes datos:</p>
+        <ul class="list-disc pl-6 mb-4 mt-2">
+            <li><strong>Titular:</strong> Hugo Pérez (en adelante, "El Titular")</li>
+            <li><strong>NIF/CIF:</strong> 12345678X (Dato simulado)</li>
+            <li><strong>Domicilio:</strong> Calle de la Música, 12, 28000, Madrid, España</li>
+            <li><strong>Correo electrónico:</strong> contacto@hugoperezpiano.com</li>
+        </ul>
+
+        <h2 class="text-xl font-bold text-white mt-8 mb-4">2. Usuarios</h2>
+        <p>El acceso y/o uso de este portal atribuye la condición de USUARIO, que acepta, desde dicho acceso y/o uso, las Condiciones Generales de Uso aquí reflejadas. Las citadas Condiciones serán de aplicación independientemente de las Condiciones Generales de Contratación que en su caso resulten de obligado cumplimiento.</p>
+
+        <h2 class="text-xl font-bold text-white mt-8 mb-4">3. Propiedad Intelectual e Industrial</h2>
+        <p>El Titular por sí o como cesionario, es titular de todos los derechos de propiedad intelectual e industrial de su página web, así como de los elementos contenidos en la misma (a título enunciativo, imágenes, sonido, audio, vídeo, software o textos; marcas o logotipos, combinaciones de colores, estructura y diseño, etc.). Todos los derechos reservados.</p>
+        <p>Cualquier uso no autorizado previamente por el Titular será considerado un incumplimiento grave de los derechos de propiedad intelectual o industrial del autor.</p>
+
+        <h2 class="text-xl font-bold text-white mt-8 mb-4">4. Exclusión de Garantías y Responsabilidad</h2>
+        <p>El Titular no se hace responsable, en ningún caso, de los daños y perjuicios de cualquier naturaleza que pudieran ocasionar, a título enunciativo: errores u omisiones en los contenidos, falta de disponibilidad del portal o la transmisión de virus o programas maliciosos o lesivos en los contenidos, a pesar de haber adoptado todas las medidas tecnológicas necesarias para evitarlo.</p>
+    </template>
+
+    <template id="tpl-privacidad">
+        <h1 class="text-3xl font-heading font-bold text-white mb-6">Política de Privacidad</h1>
+        <p>En cumplimiento del Reglamento (UE) 2016/679 General de Protección de Datos (RGPD) y la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD), te informamos sobre el tratamiento de tus datos personales.</p>
+
+        <h2 class="text-xl font-bold text-white mt-8 mb-4">1. Responsable del Tratamiento</h2>
+        <p>El responsable del tratamiento de los datos recabados en este sitio web es Hugo Pérez, con correo electrónico: contacto@hugoperezpiano.com.</p>
+
+        <h2 class="text-xl font-bold text-white mt-8 mb-4">2. Finalidad del Tratamiento</h2>
+        <p>Los datos personales que nos facilites a través de los formularios de contacto o suscripción serán tratados con las siguientes finalidades:</p>
+        <ul class="list-disc pl-6 mb-4 mt-2">
+            <li>Responder a tus consultas o solicitudes de información.</li>
+            <li>Gestionar contrataciones o propuestas de colaboración.</li>
+            <li>Enviarte comunicaciones comerciales o newsletters sobre nuevos lanzamientos, conciertos o noticias, siempre que hayas dado tu consentimiento expreso para ello.</li>
+        </ul>
+
+        <h2 class="text-xl font-bold text-white mt-8 mb-4">3. Legitimación</h2>
+        <p>La base legal para el tratamiento de tus datos es tu consentimiento explícito prestado al marcar la casilla de aceptación de esta política antes de enviar un formulario. En el caso de contrataciones, la base será la ejecución de un contrato o medidas precontractuales.</p>
+
+        <h2 class="text-xl font-bold text-white mt-8 mb-4">4. Conservación de los Datos</h2>
+        <p>Los datos proporcionados se conservarán mientras no solicites su cese o supresión, y en cualquier caso durante los años necesarios para cumplir con las obligaciones legales.</p>
+
+        <h2 class="text-xl font-bold text-white mt-8 mb-4">5. Destinatarios</h2>
+        <p>Tus datos no se cederán a terceros, salvo obligación legal. Sin embargo, para la prestación de servicios estrictamente necesarios para el desarrollo de la actividad, compartimos datos con proveedores (servicios de hosting, email marketing) bajo sus correspondientes condiciones de privacidad y contratos de encargo de tratamiento.</p>
+
+        <h2 class="text-xl font-bold text-white mt-8 mb-4">6. Derechos del Usuario</h2>
+        <p>Tienes derecho a obtener confirmación sobre si estamos tratando tus datos personales. Por tanto, tienes derecho a acceder a tus datos personales, rectificar los datos inexactos o solicitar su supresión cuando los datos ya no sean necesarios. Puedes ejercer estos derechos enviando un email a contacto@hugoperezpiano.com.</p>
+    </template>
+
+    <template id="tpl-cookies">
+        <h1 class="text-3xl font-heading font-bold text-white mb-6">Política de Cookies</h1>
+        <p>Esta web utiliza cookies y/o tecnologías similares que almacenan y recuperan información cuando navegas. A continuación, te explicamos de forma clara qué son, para qué sirven y cómo puedes configurarlas.</p>
+
+        <h2 class="text-xl font-bold text-white mt-8 mb-4">1. ¿Qué son las cookies?</h2>
+        <p>Una cookie es un pequeño fichero de texto que se almacena en tu navegador cuando visitas casi cualquier página web. Su utilidad es que la web sea capaz de recordar tu visita cuando vuelvas a navegar por esa página. Las cookies suelen almacenar información de carácter técnico, preferencias personales, personalización de contenidos, estadísticas de uso, enlaces a redes sociales, acceso a cuentas de usuario, etc.</p>
+
+        <h2 class="text-xl font-bold text-white mt-8 mb-4">2. Tipos de cookies que utiliza esta web</h2>
+        <ul class="list-disc pl-6 mb-4 mt-2">
+            <li><strong>Cookies técnicas (Necesarias):</strong> Son aquellas que permiten al usuario la navegación a través de una página web, plataforma o aplicación y la utilización de las diferentes opciones o servicios que en ella existan. Por ejemplo, recordar la aceptación del propio banner de cookies.</li>
+            <li><strong>Cookies de análisis:</strong> Son aquellas que, tratadas por nosotros o por terceros, nos permiten cuantificar el número de usuarios y así realizar la medición y análisis estadístico de la utilización que hacen los usuarios del servicio ofertado (ej. Google Analytics).</li>
+            <li><strong>Cookies de personalización o marketing:</strong> Permiten recordar información para que el usuario acceda al servicio con determinadas características o mostrar publicidad basada en hábitos de navegación (ej. integración con YouTube o Spotify que instalan sus propias cookies).</li>
+        </ul>
+
+        <h2 class="text-xl font-bold text-white mt-8 mb-4">3. Cómo gestionar o desactivar las cookies</h2>
+        <p>Puedes permitir, bloquear o eliminar las cookies instaladas en tu equipo mediante la configuración de las opciones de tu navegador de Internet. A continuación te ofrecemos enlaces en los que encontrarás información sobre cómo puedes activar tus preferencias en los principales navegadores:</p>
+        <ul class="list-disc pl-6 mb-4 mt-2">
+            <li><a href="#" class="text-gold-400 underline">Google Chrome</a></li>
+            <li><a href="#" class="text-gold-400 underline">Mozilla Firefox</a></li>
+            <li><a href="#" class="text-gold-400 underline">Safari</a></li>
+            <li><a href="#" class="text-gold-400 underline">Microsoft Edge</a></li>
+        </ul>
+        <p class="mt-4">Alternativamente, puedes modificar tu elección a través de nuestro <button onclick="openCookieSettings()" class="text-gold-500 underline font-semibold">Panel de Configuración de Cookies</button>.</p>
+    </template>
+
+    <!-- Scripts -->
+    <script>
+        // Inicializar iconos
+        lucide.createIcons();
+
+        // Establecer año actual en el footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Control del menú móvil
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        function closeMobileMenu() {
+            menu.classList.add('hidden');
+        }
+
+        // --- SISTEMA DE NAVEGACIÓN Y VISTAS ---
+        const mainView = document.getElementById('main-view');
+        const legalView = document.getElementById('legal-view');
+        const legalContentDiv = document.getElementById('legal-content');
+
+        function goHome() {
+            legalView.classList.add('hidden');
+            mainView.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openLegalView(type) {
+            // Ocultar vista principal y mostrar legal
+            mainView.classList.add('hidden');
+            legalView.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'auto' });
+
+            // Inyectar contenido del template correspondiente
+            const templateId = `tpl-${type}`;
+            const template = document.getElementById(templateId);
+            
+            if (template) {
+                legalContentDiv.innerHTML = template.innerHTML;
+            } else {
+                legalContentDiv.innerHTML = '<h1 class="text-3xl font-bold text-white">Contenido no encontrado</h1>';
+            }
+        }
+
+        // --- GESTIÓN DE COOKIES (Primera capa) ---
+        const cookieBanner = document.getElementById('cookie-banner');
+
+        // Check if user already accepted/rejected
+        document.addEventListener("DOMContentLoaded", () => {
+            const cookieStatus = localStorage.getItem('cookies_hugo_perez');
+            if (cookieStatus) {
+                cookieBanner.classList.add('translate-y-full');
+            }
+        });
+
+        function hideCookieBanner() {
+            cookieBanner.classList.add('translate-y-full');
+            // Remove from DOM after transition
+            setTimeout(() => {
+                cookieBanner.style.display = 'none';
+            }, 500);
+        }
+
+        function acceptCookies() {
+            localStorage.setItem('cookies_hugo_perez', 'accepted');
+            hideCookieBanner();
+            // Aquí iría el código para activar Google Analytics, etc.
+        }
+
+        function rejectCookies() {
+            localStorage.setItem('cookies_hugo_perez', 'rejected');
+            hideCookieBanner();
+            // Se rechazan las no necesarias
+        }
+
+        function openCookieSettings() {
+            // Vuelve a mostrar el banner si se llama desde la política
+            cookieBanner.style.display = 'flex';
+            setTimeout(() => {
+                cookieBanner.classList.remove('translate-y-full');
+            }, 50);
+        }
+
+        // Efecto Navbar al hacer scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-lg', 'bg-dark-900/95');
+                nav.classList.remove('bg-dark-900/90');
+            } else {
+                nav.classList.remove('shadow-lg', 'bg-dark-900/95');
+                nav.classList.add('bg-dark-900/90');
+            }
+        });
+    </script>
+</body>
+</html>
